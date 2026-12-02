@@ -1,0 +1,88 @@
+---
+title: "When a Digital Twin Has Only a Few Sensors, How Much Can It Really Know?"
+author: "Ronald Katende"
+date: "2026-12-02"
+categories: [Paper summary, Translational]
+image: "Bridge_Pic_DCE_RASD.png"
+description: "Ronald Katende (Department of Mathematics, Kabale University, Uganda) explains why adding sensors doesn't always make a digital twin more accurate."
+
+
+---
+
+_This blog offers informed opinions and perspectives relating to nascent technologies in data-centric engineering. [Ronald Katende](https://ronaldkatende.github.io/) (Department of Mathematics, Kabale University, Uganda) explains why a digital twin working from a few sensors can produce a convincing picture of a whole system that its measurements cannot support, and what to check before trusting it. Please see his [DCE webinar](https://cassyni.com/events/5eNEPH1A2ftSWJvLXbMFv5) for a more in-depth discussion of this work._
+
+---
+
+Imagine trying to understand what is happening across an entire bridge using measurements from only four strain sensors placed at four locations. The bridge experiences different loads, temperatures and vibrations. So, how much can we reliably say about the rest of the structure? 
+
+This motivated my recent paper, [Stable Sparse-Sensor Full-Field Recovery for Industrial Digital Twins](https://doi.org/10.1017/dce.2026.10083), published in Data-Centric Engineering. 
+
+Digital twins are increasingly used to monitor physical systems, from bridges and factories to electricity networks. They combine measurements with mathematical models to estimate what is happening in places where we cannot measure directly. 
+
+But a model has the potential to give a convincing picture of the entire system even when the available sensors do not provide enough information to support that picture.
+
+### Representing a system is not the same as recovering it
+
+Methods such as singular value decomposition (SVD) help us describe large datasets using a small number of important patterns. This is useful because many physical systems have thousands of 
+variables, but much of their behaviour can be represented by relatively few patterns. 
+
+However, the challenge begins when we deploy the model. Precisely, we may have used measurements from hundreds of locations to develop it, but only a handful of sensors may be available during operation. Therefore, we must work backwards from those few readings to estimate the full state.
+
+A model that represents the original data very well may still perform poorly at this task.
+
+In the paper, I investigate this problem through Recovery-Aware Subspace Design (RASD). Basically, instead of choosing a reduced representation only because it describes the training data 
+well, RASD adjusts that representation to improve reconstruction from the sensors actually available.
+
+![Figure 1: How sparse-sensor recovery works. Dense measurements are used to build a reduced model. During operation, readings from a few sensors are mapped back to an estimate of the full field. Five separate checks (representation error, identifiability, amplification, ridge bias and regime validity) indicate how far that estimate can be trusted, and improving one does not guarantee improving the others. Adapted from the original article (CC BY 4.0).](fig_sparse_recovery_pipeline_600dpi.png){width=100% fig-align="center"}
+
+### What did the real measurements show?
+
+I tested the approach using two publicly available datasets, i.e., strain measurements from the Ponte Moesa bridge and electrical measurements from the GridEye power network.
+
+The results were revealing!!
+
+On the bridge data, conventional SVD was already effective. RASD did not provide a consistent overall improvement. This matters because a new method should not be assumed to outperform an 
+established one simply because it has been designed for a particular problem.
+
+The GridEye results were different. With only one measurement site, RASD reduced reconstruction error from 1.59% to 0.66%, an improvement of about 59%. However, with two sites, SVD 
+performed better.
+
+In an additional experiment, the model was built from morning measurements and then used to reconstruct evening data. Adding more measurement sites substantially improved the mathematical indicators of sensing stability, yet the reconstruction error became much worse.
+
+::: {layout-ncol=2}
+![Figure 2: As measurement sites were added, two standard indicators of sensing quality both improved. A rising blue line and a falling orange line are both good signs. Adapted from the original article (CC BY 4.0).](fig_grideye_nested_geometry.png)
+
+![Figure 3: Yet on evening data, reconstruction error jumped from about 2% with one site to around 30% with two or more. Adapted from the original article (CC BY 4.0).](fig_grideye_nested_test_error.png)
+:::
+
+Adding sensors is not necessarily harmful, but better sensing geometry cannot guarantee accurate reconstruction when a model is used under conditions different from those on which it was 
+developed.
+
+### What does this mean for digital twins?
+
+For me, the main lesson is that producing a full-field estimate is only part of the job. We also need to ask whether the model represents the current conditions! In addition, can the sensors distinguish the important patterns? Also, how do measurement errors affect the reconstruction? Finally, what information remains unresolved?
+
+These questions are primarily vital when, and where, installing and maintaining large sensor networks is difficult or expensive. The aim is not to make digital twins appear less capable, rather, it's to make their results more useful and trustworthy.
+
+A digital twin should therefore tell us not only what it estimates, but also what its measurements cannot establish.
+
+---
+
+[Ronald Katende](https://ronaldkatende.github.io/) is a lecturer in the Department of Mathematics at Kabale University, Uganda. He holds a PhD in Mathematics from Makerere University. His research focuses on numerical analysis, scientific machine learning, and reliable reconstruction from limited measurements.
+
+
+**Competing Interest:**
+The author declares no competing interests.
+
+**Funding:**
+This research received no external funding.
+
+**Keywords:**
+Digital twins; Sparse sensing; Full-field recovery; Reduced-order models; Recovery-aware subspaces
+
+_The thumbnail image for this post is illustrative only._
+
+
+---
+
+_This is the blog for [Data-Centric Engineering](https://www.cambridge.org/core/journals/data-centric-engineering), an open-access journal published by Cambridge University Press and supported by the Lloyd's Register Foundation. You can also find us on [LinkedIn](https://www.linkedin.com/company/data-centric-engineering/). [Here are instructions](https://www.cambridge.org/core/journals/data-centric-engineering/information/instructions-for-authors) for submitting an article to the journal._
