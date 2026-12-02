@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Steven Herbert">
+<meta name="dcterms.date" content="2026-12-15">
+<meta name="description" content="Steven Herbert (University of Cambridge) reviews five years of progress in quantum algorithms for data science.">
+
+<title>Quantum Computing for Data Centric Science and Engineering: Five Years On – DCE-blog</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-7600971aa6b84c17f54f6d10f9fe2473.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../images/DCE-mod.png" alt="" class="navbar-logo light-content">
+    <img src="../../images/DCE-mod.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">DCE-blog</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://uk.linkedin.com/company/data-centric-engineering/"> <i class="bi bi-linkedin" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Quantum Computing for Data Centric Science and Engineering: Five Years On</h1>
+                  <div>
+        <div class="description">
+          Steven Herbert (University of Cambridge) reviews five years of progress in quantum algorithms for data science.
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">Translational</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>Steven Herbert </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">December 15, 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
+
+
+
+
+
+<p><em>This blog offers informed opinions and perspectives relating to nascent technologies in data-centric engineering. Steven Herbert (University of Cambridge) revisits his outlook on quantum computing for data-centric science and engineering, five years on.</em></p>
+<hr>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="Quantum_Computing;_Ion_Trapping_(5941055642).jpg" class="img-fluid figure-img" style="width:80.0%" alt="Gold ion trap chip used in quantum computing experiments"></p>
+<figcaption>An ion trap used in NIST quantum computing experiments. Image: NIST, via Wikimedia Commons.</figcaption>
+</figure>
+</div>
+<p>Nearly five years ago I had the pleasure and privilege of writing an <a href="https://www.cambridge.org/core/journals/data-centric-engineering/article/quantum-computing-for-datacentric-engineering-and-science/DBBE294A860DB71EA0C7B26D2DB4660B">article for DCE</a> about the prospects of quantum computing impacting on data centric problems in science and engineering. In this post I’ll survey what has happened in the field since.</p>
+<p>First, a very quick reminder about quantum computing. Using the power of superposition, entanglement and interference (the essential features of quantum mechanics), quantum can speed up certain computational tasks. Each computational problem comes with the notion of a <em>problem size</em> (think the number of bits needed to represent the number being factored if the problem is factorisation), and the <em>quantum speedup</em> (or <em>quantum advantage</em>) may be: exponential or polynomial – the required number of quantum operations is (respectively) exponentially or polynomially smaller than the number of classical operations as a function of the problem size. An important and common polynomial advantage is the <em>quadratic quantum advantage</em>, where the number of quantum operations is about square root of the number of classical operations.</p>
+<p>Five years ago, I wrote that it was unclear whether quantum would deliver any advantage in machine learning, and this remains true. That said, it is encouraging to see that much recent work [<a href="https://www.nature.com/articles/s42005-024-01552-6">1</a>, <a href="https://www.mdpi.com/2624-960x/8/4/123">2</a>] has focussed on trying to more precisely quantify what it would take for quantum to offer an advantage. The core problem with many proposals for quantum machine learning algorithms is that the process of training <em>parameterised quantum circuits</em> (PQCs) as machine learning models is usually very computationally expensive, negating any potential overall quantum advantage. To complement this, I have demonstrated the limited potential of quantum circuits to speed up machine learning by acting as <em>untrained</em> resources, for example as high-dimensional reservoirs [<a href="https://doi.org/10.1103/7tvm-lhv5">3</a>, <a href="https://arxiv.org/abs/2309.13967">4</a>].</p>
+<p>In the DCE article, I also wrote about the groundbreaking work of Ewin Tang (and various coauthors) ‘dequantising’ (eliminating the possibility of <em>exponential</em> quantum advantage) in ‘linear algebraic’ quantum machine learning algorithms such as: recommendation systems, principal component analysis, supervised clustering, support vector machines, low-rank regression, and semidefinite program solving [<a href="https://dl.acm.org/doi/10.1145/3549524">5</a>] – although I noted that a more modest, but still potentially valuable <em>polynomial</em> quantum advantage may be available in certain applications, and this remains the case. One of the few linear algebraic quantum machine learning algorithms that appears immune to dequantisation (at least in certain regimes of interest) is quantum topological data analysis (QTDA). In the article I briefly mentioned QTDA, and I am pleased that in the intervening time the profile of this exciting, and still young, area has skyrocketed (see e.g., [<a href="https://quantum-journal.org/papers/q-2025-10-31-1901/">6</a>, <a href="https://journals.aps.org/prxquantum/abstract/10.1103/gvys-hl8h">7</a>]). QTDA offers an exponential advantage in certain cases, and provides a means of probing topological properties of datasets that are, to all intents and purposes, invisible to classical algorithms. It is a further step to show that such topological features correspond to practically relevant ‘signals’ in said datasets, but it is nevertheless hugely heartening to see that this idea is being probed seriously and deeply.</p>
+<p>Whilst in many ways the path to quantum advantage in machine learning appears as narrow as ever, it has come into considerably better focus over the past five years. I wrote about the potential for quantum advantage when the input is quantum data, and this has been further illustrated by (e.g.,) Huang <em>et al</em>. [<a href="https://www.science.org/doi/10.1126/science.abn7293">8</a>]. Here the task is to learn properties of a quantum state: Both the quantum and classical learners are issued copies of the state, and the quantum learner can process the state itself, whilst the classical learner can only learn properties from measurements of the state – meaning exponentially more copies of the state are required in certain cases. Other recent work suggests that the advantage may be retained even if the quantum and classical learners receive the same <em>classical</em> input samples – measurements of a quantum observable [<a href="https://www.nature.com/articles/s41534-025-01162-2">9</a>].</p>
+<p>In fact, progress has gone even further, another idea that has gained prominence is using quantum computers to generate samples that are in turn used to train classical models. In certain situations this approach is provably advantageous [<a href="https://www.nature.com/articles/s41467-021-22539-9">10</a>], and whilst it is not clear how much longevity there is in this idea (compared to ‘fully-fledged’ quantum algorithms), in a sector gripped with the need to gain commercial traction it is an important development.</p>
+<p>On the other hand, one area that clearly hasn’t played out as I envisioned is quantum Monte Carlo integration (QMCI). Five years ago I wrote that QMCI would likely be with us by the end of the decade, and could even be ‘in the 5-year horizon’ and… it absolutely hasn’t turned out that way. There are a few reasons for this, for one, quantum hardware has not progressed as anticipated. Machines do not have the number or quality of qubits that I (perhaps over-optimistically) expected, and I also wrote of the importance of running QMCI in parallel on multiple quantum cores, but this idea has singularly failed to gain traction as a priority for the quantum hardware vendors. But I should also recognise that I probably did not fully heed the warnings against quadratic advantage quantum algorithms [<a href="https://journals.aps.org/prxquantum/abstract/10.1103/PRXQuantum.2.010103">11</a>]. What I overlooked was the difficulty in putting an actual economic value on quantum versus classical compute for anything other than exponential advantage algorithms, where the problem is essentially impossible to solve classically. In QMCI, we may actually not be far away from the point where it is possible to perform a non-trivial financial derivative price estimation in fewer operations on a quantum, rather than classical computer (see for example Section 11 of Ref. [<a href="https://arxiv.org/abs/2308.06081">12</a>]). Of course even when I was writing the article five years ago I knew that there was a gulf between the problem requiring fewer operations quantumly and quantum being economically competitive, but I have now realised that, until we have a mature large-scale quantum sector, it is hard to even make a meaningful comparison for quadratic advantage algorithms.</p>
+<p>So where does that leave the outlook on quantum computing for data-intensive applications? In applied quantum algorithm R&amp;D there are always three overarching desiderata: (i) the algorithm should enjoy a provable quantum advantage, (ii) there should be a real-world application, and (iii) there should be the prospect of the algorithm being run, at scale, on real quantum hardware in the relatively near term. There are several examples of obtaining two (<em>any</em> two) of these three, but satisfying all three simultaneously has so far evaded the best efforts of quantum algorithm researchers. In light of this, I have come to view the prospects of quantum impacting on data science as divided into three timescales:</p>
+<ol type="1">
+<li><strong>Imminently</strong> we can expect to run algorithms that have been tailor-made for today’s machines, but do not necessarily offer any quantum advantage.</li>
+<li>In the <strong>near term</strong> (say 5–10 years, maybe sooner), we may see <em>exponential</em> quantum advantage quantum algorithms that become competitive at relatively modest problem sizes. Typically these algorithms are searching for real-world applications, and furthermore, with the exception of QTDA, the application must be ‘natively quantum’ in flavour (for instance learning properties of a quantum system).</li>
+<li>In the <strong>long term</strong> (10+ years) as quantum computing matures and reaches full scale, polynomial advantage algorithms (which have many known applications) will come into play.</li>
+</ol>
+<p>The table summarises the algorithmic ideas mentioned in this post in terms of these three broad categories. One can see that further research is needed to find a near-term ‘killer app’ of quantum computing in data science, but I am personally driven by the enticing thought that maybe there are more algorithmic breakthroughs to come.</p>
+<div class="herbert-table">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Algorithmic idea</th>
+<th>Quantum advantage</th>
+<th>Timescale</th>
+<th>Application</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PQCs as machine learning models</td>
+<td>Doubtful: heuristic at best</td>
+<td>Imminent</td>
+<td>Widely ranging</td>
+</tr>
+<tr class="even">
+<td>Quantum samples to train classical models</td>
+<td>Heuristic</td>
+<td>Imminent</td>
+<td>To be discovered</td>
+</tr>
+<tr class="odd">
+<td>Quantum learners</td>
+<td>Exponential</td>
+<td>Near term</td>
+<td>To be discovered</td>
+</tr>
+<tr class="even">
+<td>QTDA</td>
+<td>Exponential</td>
+<td>Near term</td>
+<td>To be discovered</td>
+</tr>
+<tr class="odd">
+<td>QMCI</td>
+<td>Quadratic</td>
+<td>Long term</td>
+<td>E.g., finance, science…</td>
+</tr>
+<tr class="even">
+<td>Quantum linear algebra</td>
+<td>Polynomial</td>
+<td>Long term</td>
+<td>Widely ranging</td>
+</tr>
+</tbody>
+</table>
+</div>
+<style>
+.herbert-table {
+  margin-bottom: 2em;
+}
+.herbert-table table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.herbert-table th,
+.herbert-table td {
+  border: 1px solid #999;
+  padding: 6px 8px;
+  vertical-align: top;
+}
+.herbert-table thead th {
+  background-color: #bfbfbf;
+  font-weight: bold;
+}
+.herbert-table tbody td {
+  background-color: #f5f5f5;
+}
+</style>
+<p><strong>Competing Interest:</strong> Steven Herbert is an Affiliated Lecturer at the University of Cambridge and was previously Head of Quantum Algorithms at Quantinuum. He is the author of Quantum Computing: Foundations and Practice (OUP, 2026). He holds MA, MEng and PhD degrees from the University of Cambridge. You can read more of his writing on his blog, <a href="https://quantumsteven.wordpress.com">Quantum on the edge</a>. The author declares no competing interests.</p>
+<p><strong>Funding:</strong> This research received no external funding.</p>
+<p><strong>Keywords:</strong> Quantum computing; Quantum algorithms; Quantum machine learning; Data science; Topological data analysis; Monte Carlo integration</p>
+<hr>
+<p><em>This is the blog for <a href="https://www.cambridge.org/core/journals/data-centric-engineering">Data-Centric Engineering</a>, an open-access journal published by Cambridge University Press and supported by the Lloyd’s Register Foundation. You can also find us on <a href="https://www.linkedin.com/company/data-centric-engineering/">LinkedIn</a>. <a href="https://www.cambridge.org/core/journals/data-centric-engineering/information/instructions-for-authors">Here are instructions</a> for submitting an article to the journal.</em></p>
+
+
+
+</main> <!-- /main -->
+<script data-goatcounter="https://dceblog.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+<script>
+window.addEventListener('load', function () {
+  if (!window.goatcounter || !window.goatcounter.count) return;
+  document.querySelectorAll('.quarto-category').forEach(function (el) {
+    window.goatcounter.count({
+      path: 'type: ' + el.textContent.trim(),
+      event: true,
+    });
+  });
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

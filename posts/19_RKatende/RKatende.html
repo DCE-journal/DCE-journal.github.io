@@ -2,20 +2,26 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.26">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Luca Magri">
-<meta name="dcterms.date" content="2026-08-10">
-<meta name="description" content="Prof.&nbsp;Luca Magri (Imperial College London) introduces his research focus and some of the key challenges facing data-driven engineering.">
+<meta name="author" content="Ronald Katende">
+<meta name="dcterms.date" content="2026-12-02">
+<meta name="description" content="Ronald Katende (Department of Mathematics, Kabale University, Uganda) explains why adding sensors doesn’t always make a digital twin more accurate.">
 
-<title>Editor’s Insights: Physics-Aware Machine Learning, Scientific Machine Learning and Real-Time Computation – DCE-blog</title>
+<title>When a Digital Twin Has Only a Few Sensors, How Much Can It Really Know? – DCE-blog</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -35,15 +41,15 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="../../">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-48e5140a7aed9f2ea8f32f5f899b1cae.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-7600971aa6b84c17f54f6d10f9fe2473.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -76,11 +82,11 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../../styles.css">
 </head>
 
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../../index.html" class="navbar-brand navbar-brand-logo">
@@ -91,8 +97,7 @@ ul.task-list li input[type="checkbox"] {
     <span class="navbar-title">DCE-blog</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -110,6 +115,7 @@ ul.task-list li input[type="checkbox"] {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -117,15 +123,15 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default page-columns page-full">
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
-      <h1 class="title">Editor’s Insights: Physics-Aware Machine Learning, Scientific Machine Learning and Real-Time Computation</h1>
+      <h1 class="title">When a Digital Twin Has Only a Few Sensors, How Much Can It Really Know?</h1>
                   <div>
         <div class="description">
-          Prof.&nbsp;Luca Magri (Imperial College London) introduces his research focus and some of the key challenges facing data-driven engineering.
+          Ronald Katende (Department of Mathematics, Kabale University, Uganda) explains why adding sensors doesn’t always make a digital twin more accurate.
         </div>
       </div>
                           <div class="quarto-categories">
-                <div class="quarto-category">Editorial</div>
-                <div class="quarto-category">Academic</div>
+                <div class="quarto-category">Paper summary</div>
+                <div class="quarto-category">Translational</div>
               </div>
                   </div>
   </div>
@@ -136,14 +142,14 @@ ul.task-list li input[type="checkbox"] {
       <div>
       <div class="quarto-title-meta-heading">Author</div>
       <div class="quarto-title-meta-contents">
-               <p>Luca Magri </p>
+               <p>Ronald Katende </p>
             </div>
     </div>
       
       <div>
       <div class="quarto-title-meta-heading">Published</div>
       <div class="quarto-title-meta-contents">
-        <p class="date">August 10, 2026</p>
+        <p class="date">December 2, 2026</p>
       </div>
     </div>
     
@@ -156,40 +162,91 @@ ul.task-list li input[type="checkbox"] {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content quarto-banner-title-block" id="quarto-document-content">
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
 
 
 
 
 
-<p><em>This blog offers informed opinions and perspectives relating to nascent technologies in data-centric engineering. The DCE journal co-editor-in-chief <a href="https://www.lucamagri.com/">Prof.&nbsp;Luca Magri</a> (Professor of Scientific Machine Learning at Imperial College London) introduces his research focus and some of the key challenges facing data-driven engineering.</em></p>
+<p><em>This blog offers informed opinions and perspectives relating to nascent technologies in data-centric engineering. <a href="https://ronaldkatende.github.io/">Ronald Katende</a> (Department of Mathematics, Kabale University, Uganda) explains why a digital twin working from a few sensors can produce a convincing picture of a whole system that its measurements cannot support, and what to check before trusting it. Please see his <a href="https://cassyni.com/events/5eNEPH1A2ftSWJvLXbMFv5">DCE webinar</a> for a more in-depth discussion of this work.</em></p>
 <hr>
+<p>Imagine trying to understand what is happening across an entire bridge using measurements from only four strain sensors placed at four locations. The bridge experiences different loads, temperatures and vibrations. So, how much can we reliably say about the rest of the structure?</p>
+<p>This motivated my recent paper, <a href="https://doi.org/10.1017/dce.2026.10083">Stable Sparse-Sensor Full-Field Recovery for Industrial Digital Twins</a>, published in Data-Centric Engineering.</p>
+<p>Digital twins are increasingly used to monitor physical systems, from bridges and factories to electricity networks. They combine measurements with mathematical models to estimate what is happening in places where we cannot measure directly.</p>
+<p>But a model has the potential to give a convincing picture of the entire system even when the available sensors do not provide enough information to support that picture.</p>
+<section id="representing-a-system-is-not-the-same-as-recovering-it" class="level3">
+<h3 class="anchored" data-anchor-id="representing-a-system-is-not-the-same-as-recovering-it">Representing a system is not the same as recovering it</h3>
+<p>Methods such as singular value decomposition (SVD) help us describe large datasets using a small number of important patterns. This is useful because many physical systems have thousands of variables, but much of their behaviour can be represented by relatively few patterns.</p>
+<p>However, the challenge begins when we deploy the model. Precisely, we may have used measurements from hundreds of locations to develop it, but only a handful of sensors may be available during operation. Therefore, we must work backwards from those few readings to estimate the full state.</p>
+<p>A model that represents the original data very well may still perform poorly at this task.</p>
+<p>In the paper, I investigate this problem through Recovery-Aware Subspace Design (RASD). Basically, instead of choosing a reduced representation only because it describes the training data well, RASD adjusts that representation to improve reconstruction from the sensors actually available.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="background_unsplash.png" class="img-fluid figure-img" style="width:100.0%"></p>
-<figcaption>Photo by Jigar Panchal on Unsplash</figcaption>
+<p><img src="fig_sparse_recovery_pipeline_600dpi.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Figure 1: How sparse-sensor recovery works. Dense measurements are used to build a reduced model. During operation, readings from a few sensors are mapped back to an estimate of the full field. Five separate checks (representation error, identifiability, amplification, ridge bias and regime validity) indicate how far that estimate can be trusted, and improving one does not guarantee improving the others. Adapted from the original article (CC BY 4.0).</figcaption>
 </figure>
 </div>
-<p>For the past decade I have worked at the interface between physics and machine learning, with one practical goal, which is to compute the behaviour of engineering systems faster, and more reliably, than we can today. My background is in fluid mechanics, aeronautics and physics, which deal with turbulent, chaotic, multiscale systems in which small errors grow quickly and first-principles models are expensive to solve. These are exactly the systems where data and physics, used together, achieve what neither can alone.</p>
-<p>Machine learning has changed what is computationally possible, although in engineering we cannot treat a model as a black box. A prediction that violates conservation of mass or energy is not useful, however good it looks on a benchmark. Much of my group’s work therefore concerns physics-aware machine learning, which encodes properties of the governing equations, symmetries, and conservation laws into learning algorithms so that predictions stay physically consistent, interpretable, and trustworthy. The same principles let us forecast chaotic time series, reconstruct high-resolution fields from sparse sensors, and reduce nonlinear models to something we can actually run.</p>
-<p>The second thread is real-time computation. Engineering systems generate data continuously, and decisions often have to be made in the loop, whilst an engine runs or a structure is loaded. Real-time data assimilation and digital twins aim to fuse streaming observations with physical models fast enough to keep pace with the system itself. A hard and, to me, fascinating problem here is inferring what we do not know we are missing, which includes model error, bias, and the “unknown unknowns” that no equation in the model accounts for. I am also interested in whether quantum algorithms can help solve the nonlinear equations at the heart of these problems.</p>
+</section>
+<section id="what-did-the-real-measurements-show" class="level3">
+<h3 class="anchored" data-anchor-id="what-did-the-real-measurements-show">What did the real measurements show?</h3>
+<p>I tested the approach using two publicly available datasets, i.e., strain measurements from the Ponte Moesa bridge and electrical measurements from the GridEye power network.</p>
+<p>The results were revealing!!</p>
+<p>On the bridge data, conventional SVD was already effective. RASD did not provide a consistent overall improvement. This matters because a new method should not be assumed to outperform an established one simply because it has been designed for a particular problem.</p>
+<p>The GridEye results were different. With only one measurement site, RASD reduced reconstruction error from 1.59% to 0.66%, an improvement of about 59%. However, with two sites, SVD performed better.</p>
+<p>In an additional experiment, the model was built from morning measurements and then used to reconstruct evening data. Adding more measurement sites substantially improved the mathematical indicators of sensing stability, yet the reconstruction error became much worse.</p>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="wbada-4-1_orig.gif" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></p>
+<p><img src="fig_grideye_nested_geometry.png" class="img-fluid figure-img"></p>
+<figcaption>Figure 2: As measurement sites were added, two standard indicators of sensing quality both improved. A rising blue line and a falling orange line are both good signs. Adapted from the original article (CC BY 4.0).</figcaption>
 </figure>
 </div>
-<p>These interests map onto open questions I hope DCE can help answer. How do we build methods that generalise and extrapolate, with guarantees, rather than interpolate within their training data? How do we quantify uncertainty honestly, which must include uncertainty about the model itself? How do we make physics-based digital twins accurate, robust, and cheap enough to deploy in real time? And how do we, as a field, hold ourselves to standards of reproducibility, which means open code, open data, and shared benchmarks, so that results transfer from a paper to a laboratory to industry?</p>
-<p>That last point matters to me. Data-Centric Engineering sits between disciplines that do not always talk to each other, namely mechanics, statistics, computer science, and applied mathematics. Its value lies in insisting that data-driven methods be judged by engineering standards, which are safety, reliability, and physical consistency, rather than predictive accuracy alone. As an open-access journal, it is also well placed to make good work genuinely available.</p>
-<p>I served as Executive Editor of DCE for four years, and I am glad to continue as co-editor-in-chief. I look forward to working with authors who want to do careful, honest, and useful science where data and engineering meet.</p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="fig_grideye_nested_test_error.png" class="img-fluid figure-img"></p>
+<figcaption>Figure 3: Yet on evening data, reconstruction error jumped from about 2% with one site to around 30% with two or more. Adapted from the original article (CC BY 4.0).</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p>Adding sensors is not necessarily harmful, but better sensing geometry cannot guarantee accurate reconstruction when a model is used under conditions different from those on which it was developed.</p>
+</section>
+<section id="what-does-this-mean-for-digital-twins" class="level3">
+<h3 class="anchored" data-anchor-id="what-does-this-mean-for-digital-twins">What does this mean for digital twins?</h3>
+<p>For me, the main lesson is that producing a full-field estimate is only part of the job. We also need to ask whether the model represents the current conditions! In addition, can the sensors distinguish the important patterns? Also, how do measurement errors affect the reconstruction? Finally, what information remains unresolved?</p>
+<p>These questions are primarily vital when, and where, installing and maintaining large sensor networks is difficult or expensive. The aim is not to make digital twins appear less capable, rather, it’s to make their results more useful and trustworthy.</p>
+<p>A digital twin should therefore tell us not only what it estimates, but also what its measurements cannot establish.</p>
 <hr>
-<p><strong>Competing Interest:</strong> <a href="https://www.lucamagri.com">Luca Magri</a> is currently Professor of Scientific Machine Learning, and Director of Research, in the Department of Aeronautics at Imperial College London. He is also Professor in Fluid Mechanics at Politecnico di Torino, and a Fellow and group leader in Data-Centric Engineering at The Alan Turing Institute. He is a co-editor-in-chief of the DCE journal.</p>
-<p><strong>Keywords:</strong> Physics-aware machine learning; Scientific machine learning; Real-time computation; Digital twins; Data assimilation</p>
+<p><a href="https://ronaldkatende.github.io/">Ronald Katende</a> is a lecturer in the Department of Mathematics at Kabale University, Uganda. He holds a PhD in Mathematics from Makerere University. His research focuses on numerical analysis, scientific machine learning, and reliable reconstruction from limited measurements.</p>
+<p><strong>Competing Interest:</strong> The author declares no competing interests.</p>
+<p><strong>Funding:</strong> This research received no external funding.</p>
+<p><strong>Keywords:</strong> Digital twins; Sparse sensing; Full-field recovery; Reduced-order models; Recovery-aware subspaces</p>
+<p><em>The thumbnail image for this post is illustrative only.</em></p>
 <hr>
 <p><em>This is the blog for <a href="https://www.cambridge.org/core/journals/data-centric-engineering">Data-Centric Engineering</a>, an open-access journal published by Cambridge University Press and supported by the Lloyd’s Register Foundation. You can also find us on <a href="https://www.linkedin.com/company/data-centric-engineering/">LinkedIn</a>. <a href="https://www.cambridge.org/core/journals/data-centric-engineering/information/instructions-for-authors">Here are instructions</a> for submitting an article to the journal.</em></p>
 
 
+</section>
 
 </main> <!-- /main -->
+<script data-goatcounter="https://dceblog.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+<script>
+window.addEventListener('load', function () {
+  if (!window.goatcounter || !window.goatcounter.count) return;
+  document.querySelectorAll('.quarto-category').forEach(function (el) {
+    window.goatcounter.count({
+      path: 'type: ' + el.textContent.trim(),
+      event: true,
+    });
+  });
+});
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -263,12 +320,13 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/DCE-journal\.github\.io\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -277,8 +335,69 @@ ul.task-list li input[type="checkbox"] {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -292,6 +411,7 @@ ul.task-list li input[type="checkbox"] {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -454,44 +574,54 @@ ul.task-list li input[type="checkbox"] {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -589,6 +719,9 @@ ul.task-list li input[type="checkbox"] {
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 
